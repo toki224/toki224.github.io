@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import WorkImage from './WorkImage.astro';
+
+interface Props {
+  works: CollectionEntry<'works'>[];
+  heading?: 'h2' | 'h3';
+}
+
+const { works, heading: Heading = 'h3' } = Astro.props;
+---
+
+<ul>
+  {
+    works.map((work) => (
+      <li>
+        <WorkImage work={work} />
+        <Heading class="title">
+          <a href={`/works/${work.id}/`}>{work.data.title}</a>
+        </Heading>
+        <p>{work.data.summary}</p>
+        <p class="soft">{work.data.tech.join(' / ')}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 2.5rem 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  li { position: relative; }
+  .title { margin-block: 1rem 0.25rem; font-size: 1.25rem; }
+  .title a::after { content: ''; position: absolute; inset: 0; }
+</style>

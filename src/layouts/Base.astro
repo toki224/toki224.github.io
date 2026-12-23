@@ -1,0 +1,103 @@
+---
+import fontsUrl from '../styles/fonts.css?url';
+import '../styles/global.css';
+import { site } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ポートフォリオ`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/#about', label: 'About' },
+  { href: '/works/', label: 'Works' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#history', label: 'History' },
+];
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {/* 日本語フォントのCSSは大きいため、本文の表示を待たせずに読み込む */}
+    <link rel="stylesheet" href={fontsUrl} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={fontsUrl} /></noscript>
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#fffdf8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="toki224のポートフォリオ。つくりながら、学んでいます。" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header>
+      <div class="wrap bar">
+        <a class="name" href="/">{site.name}</a>
+        <nav aria-label="メインメニュー">
+          <ul>
+            {
+              nav.map(({ href, label }) => (
+                <li>
+                  <a href={href} aria-current={path === href ? 'page' : path.startsWith(href) ? 'true' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <div class="wrap bar">
+        <small>© {site.name}</small>
+        <a href={site.github}>GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.875rem;
+  }
+  header { border-bottom: 1px solid var(--line); }
+  footer { border-top: 1px solid var(--line); }
+  main:focus { outline: none; }
+  .name {
+    color: var(--ink);
+    font-family: var(--font-head);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  ul { display: flex; gap: 1.25rem; padding: 0; list-style: none; }
+  nav a, footer a { display: inline-block; padding-block: 0.375rem; }
+  nav a { text-decoration: none; }
+  nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+  small { font-size: 0.875rem; }
+</style>

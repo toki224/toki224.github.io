@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import WorkImage from '../../components/WorkImage.astro';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+  return works.map((work, i) => ({
+    params: { id: work.id },
+    props: { work, next: works[(i + 1) % works.length]! },
+  }));
+}
+
+const { work, next } = Astro.props;
+const { title, summary, period, tech, github, demo } = work.data;
+const { Content } = await render(work);
+---
+
+<Base title={title} description={`${title}：${summary}`}>
+  <article class="wrap section">
+    <p><a href="/works/">作品一覧へ戻る</a></p>
+    <h1>{title}</h1>
+    <p class="summary">{summary}</p>
+    <WorkImage work={work} large />
+    <dl class="records">
+      <div><dt>制作時期</dt><dd>{period}</dd></div>
+      <div><dt>使用技術</dt><dd>{tech.join('、')}</dd></div>
+      {
+        (github || demo) && (
+          <div>
+            <dt>リンク</dt>
+            <dd class="links">
+              {github && <a href={github}>GitHubでコードを見る</a>}
+              {demo && <a href={demo}>デモを開く</a>}
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+    <div class="body"><Content /></div>
+  </article>
+  <nav class="sand" aria-label="次の作品">
+    <div class="wrap next">次の作品：<a href={`/works/${next.id}/`}>{next.data.title}</a></div>
+  </nav>
+</Base>
+
+<style>
+  article { max-width: 48rem; }
+  h1 { margin-top: 1rem; font-size: clamp(2rem, 6vw, 2.75rem); }
+  .summary { margin-bottom: 1.75rem; font-size: 1.125rem; }
+  .records { margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .body :global(h2) { margin: 2.5rem 0 0.5rem; font-size: 1.375rem; }
+  .body :global(h3) { margin: 1.25rem 0 0.25rem; font-size: 1.0625rem; }
+  .body :global(ul) { padding-left: 1.25rem; }
+  .next { padding-block: 1.5rem; }
+</style>

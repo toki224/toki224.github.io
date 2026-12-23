@@ -1,0 +1,88 @@
+:root {
+  --ink: #3b2a20;
+  --ink-soft: #6b5646;
+  --paper: #fffdf8;
+  --sand: #f8ebd3;
+  --line: #dccbb2;
+  --blue: #2f6477;
+  --blue-pale: #e3edef;
+  --yellow: #f2c04e;
+  --font-body: 'Noto Sans JP Variable', sans-serif;
+  --font-head: 'Zen Maru Gothic', var(--font-body);
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.125rem; }
+p, ul { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--blue); text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: min(100% - 2.5rem, 64rem); margin-inline: auto; }
+.section { padding-block: clamp(3rem, 7vw, 5rem); }
+.section h2 { margin-bottom: 1.75rem; }
+.sand { background: var(--sand); }
+.soft { color: var(--ink-soft); font-size: 0.9375rem; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:focus { top: 1rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { background: var(--blue); }
+
+.records { margin: 0; }
+.records > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+.records dt { color: var(--ink-soft); }
+.records dd { margin: 0; }
+
+@media (max-width: 40rem) {
+  .records > div { grid-template-columns: 6.5rem minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color 0.15s; }
+}

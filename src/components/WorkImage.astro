@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  work: CollectionEntry<'works'>;
+  large?: boolean;
+}
+
+const { work, large = false } = Astro.props;
+const { image, imageAlt, title } = work.data;
+---
+
+{
+  image ? (
+    <Image
+      class="shot"
+      src={image}
+      alt={imageAlt ?? `${title}の画面`}
+      widths={large ? [640, 1024, 1600] : [400, 640, 960]}
+      sizes={large ? '(max-width: 48rem) 100vw, 48rem' : '(max-width: 40rem) 100vw, 31rem'}
+      loading={large ? 'eager' : 'lazy'}
+    />
+  ) : (
+    <div class="shot empty">画面画像を準備中</div>
+  )
+}
+
+<style>
+  .shot { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius); object-fit: cover; object-position: top; }
+  .empty { display: grid; place-items: center; background: var(--blue-pale); color: var(--blue); font-size: 0.875rem; }
+</style>
