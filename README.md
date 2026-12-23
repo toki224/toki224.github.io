@@ -17,7 +17,7 @@ npm run dev
 |---|---|
 | 作品の追加・編集 | `src/content/works/*.md`（ファイル名がURLになる） |
 | 作品の画面画像 | `src/assets/` に置き、作品の `image` に `../../assets/ファイル名` を書く |
-| スキル・経歴・資格 | `src/data/profile.ts` |
+| スキル・経歴 | `src/data/profile.ts` |
 | 自己紹介・トップの文章 | `src/pages/index.astro` |
 | 色・フォント | `src/styles/global.css` |
 
@@ -26,3 +26,7 @@ npm run dev
 ## 公開
 
 `main` にpushすると、GitHub Actionsがビルドして https://toki224.github.io/ に公開します。リポジトリが非公開の間は実行されません。
+
+## アイコン
+
+`public/icons/` のアイコンは [skill-icons](https://github.com/tandpfun/skill-icons)（MIT License）を使っています。ライセンス文は `public/icons/LICENSE.txt` にあります。

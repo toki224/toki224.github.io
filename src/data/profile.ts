@@ -4,21 +4,77 @@ export const site = {
   github: 'https://github.com/toki224',
 };
 
-/** works には src/content/works/ のファイル名（拡張子なし）を書く */
-export const skills: { group: string; items: { name: string; use: string; works: string[] }[] }[] = [
+interface SkillGroup {
+  group: string;
+  about: string;
+  /**
+   * icon: public/icons/ のファイル名（拡張子なし）。なければ頭文字を表示
+   * works: src/content/works/ のファイル名（拡張子なし）。なければ省略
+   */
+  items: { name: string; icon?: string; works?: string[] }[];
+}
+
+export const skills: SkillGroup[] = [
   {
-    group: '画面をつくる',
+    group: '言語',
+    about: 'Webページやアプリを書くための言葉',
     items: [
-      { name: 'React / TypeScript', use: '画面を部品に分けて組み立てる', works: ['travel-map', 'kikkake-trip', 'morning-dashboard'] },
-      { name: 'React Native / Expo', use: '位置情報を使うスマホ向けのアプリを作る', works: ['kikkake-trip'] },
-      { name: 'Leaflet', use: '地図を表示して、場所を登録できるようにする', works: ['travel-map'] },
+      { name: 'HTML', icon: 'html' },
+      { name: 'CSS', icon: 'css' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'TypeScript', icon: 'typescript', works: ['travel-map', 'kikkake-trip', 'morning-dashboard'] },
+      { name: 'PHP', icon: 'php' },
+      { name: 'Python', icon: 'python' },
+      { name: 'Swift', icon: 'swift', works: ['kikkake-trip'] },
     ],
   },
   {
-    group: '仕組みをつくる',
+    group: 'フレームワーク・ライブラリなど',
+    about: 'アプリの土台になるもの',
     items: [
-      { name: 'Supabase', use: 'データの保存場所と、使える人の制限を用意する', works: ['morning-dashboard'] },
-      { name: 'Vitest', use: 'プログラムが正しく動くかを自動で確かめる', works: ['morning-dashboard'] },
+      { name: 'React', icon: 'react', works: ['travel-map', 'morning-dashboard'] },
+      { name: 'React Native', icon: 'react', works: ['kikkake-trip'] },
+      { name: 'Expo', works: ['kikkake-trip'] },
+      { name: 'Next.js', icon: 'nextjs' },
+      { name: 'Node.js', icon: 'nodejs' },
+      { name: 'Flask', icon: 'flask' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss', works: ['morning-dashboard'] },
+      { name: 'Leaflet', works: ['travel-map'] },
+    ],
+  },
+  {
+    group: 'データベース',
+    about: 'データを保存して、取り出すためのもの',
+    items: [
+      { name: 'MySQL', icon: 'mysql' },
+      { name: 'SQLite', icon: 'sqlite' },
+      { name: 'PostgreSQL', icon: 'postgresql', works: ['morning-dashboard'] },
+      { name: 'Supabase', icon: 'supabase', works: ['morning-dashboard'] },
+    ],
+  },
+  {
+    group: '開発ツール',
+    about: 'コードを書いて、管理するための道具',
+    items: [
+      { name: 'Git', icon: 'git' },
+      { name: 'GitHub', icon: 'github' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'VS Code', icon: 'vscode' },
+      { name: 'Vite', icon: 'vite', works: ['travel-map', 'morning-dashboard'] },
+      { name: 'Vitest', icon: 'vitest', works: ['morning-dashboard'] },
+    ],
+  },
+  {
+    group: 'デザイン・3D',
+    about: '画面のデザインや、立体の表現に使う道具',
+    items: [{ name: 'Figma', icon: 'figma' }, { name: 'Blender', icon: 'blender' }, { name: 'Unreal Engine', icon: 'unreal' }],
+  },
+  {
+    group: 'クラウド',
+    about: 'インターネット上でアプリを動かす場所',
+    items: [
+      { name: 'AWS', icon: 'aws' },
+      { name: 'Cloudflare Workers', icon: 'workers', works: ['kikkake-trip'] },
     ],
   },
 ];
@@ -27,6 +83,3 @@ export const history = [
   { date: '2026年', text: 'きっかけトリップとmorning-dashboardの制作を開始' },
   { date: '2025年', text: 'Travel Mapを制作' },
 ];
-
-/** 合格年月が分かったら date: '2025年7月' のように足す */
-export const certifications: { date?: string; text: string }[] = [{ text: '基本情報技術者試験' }];
